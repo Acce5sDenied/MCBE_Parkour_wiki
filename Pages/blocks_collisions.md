@@ -125,7 +125,7 @@ Stuff that have a collision box that does not quite belong in the 2 above catago
 |-----------------------|--------------------------|-------------------------------------|-------------------------------------------|
 |Boats                  |1.4×1.4                   |0.455                                |Fun fact: you can make a perfect squeeze with boat + block.
 |Border Block           |1×1                       |1.5 *or* infinitely high up and below|Bedrock exclusive mapmaking block. [**Minecraft wiki article**](https://minecraft.wiki/w/Border)
-|Happy Ghasts           |4×4                       |?<sup>[Todo]</sup>                   |Solidifies when a player is close to it. Collision is not aligned to pixel grid.
+|Happy Ghasts           |4×4                       |4                                    |Solidifies when a player is close to it. Collision is not aligned to pixel grid.
 |Shulker Box            |1×1                       |1 *or* 1.5                           |1.5 high when opened, Orientable, inversible.(6 varients)
 |Shulker Mob            |0.9998×0.9998             |0.98                                 |Not orientable. Centered. Base touch the ground. When opened, that side extends out `~0.2060919`
 
