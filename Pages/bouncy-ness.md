@@ -42,7 +42,7 @@ In the tick where a bounce is triggered, the standard discrete gravity step $V_y
 `b = 0.75`
 
 **Shelf Mushroom**\
-Most likely the same bounce factor as bed, this has not been verified.<sup>[Todo]</sup>
+`b = 0.75`
 
 ## Retrieving the Bounce Factor
 
