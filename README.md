@@ -48,7 +48,7 @@ Differences of Bedrock Edition and Java Edition 1.8 (standard for parkour).
 - [Bouncy-ness](/Pages/bouncy-ness.md)
 - [Slime & Honey Block](/Pages/slime_honey_block.md)
 - [Cobweb & Slowing Blocks](/Pages/cobweb_slowing_blocks.md)
-- [Climb Blocks](/Pages/climb_blocks.md)*
+- [Climb Blocks](/Pages/climb_blocks.md)
 - [Fluids](/Pages/fluids.md)
 
 ### Movement Mechanics
