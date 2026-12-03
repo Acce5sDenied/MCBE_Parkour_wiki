@@ -68,13 +68,13 @@ Let $\rho$ be the unenchanted base water drag (0.8 for walking, 0.9 for sprintin
 
 $$\rho' = \rho + (0.546 - \rho) \cdot h$$
 
-*(Note: If the player is affected by a mechanic that sets the swim speed multiplier above 1.0, such as Dolphin's Grace, the game engine skips this drag interpolation and keeps $\rho' = \rho$.)*<sup>[Needs verification.]</sup>
+*(Note: If the player is affected by a mechanic that sets the swim speed multiplier above 1.0, such as Dolphin's Grace, the game engine skips this drag interpolation and keeps $\rho' = \rho$.)*
 
-1. **Interpolating the base acceleration coefficient from 0.02 toward the player's ground movement speed**:
+2. **Interpolating the base acceleration coefficient from 0.02 toward the player's ground movement speed**:
 
-   Let $a$ denote the modified base acceleration coefficient; here, the $1.3\times$ sprinting multiplier is factored back into the ground movement speed, and $a$ is linearly interpolated from 0.02 toward that value:
+   Let $a$ denote the modified base acceleration coefficient, and let $v_{\text{ground}}$ be the player's current ground movement speed attribute (including sprinting and movement speed effects such as Speed or Slowness; without status effects, $v_{\text{ground}} = 0.1$ when walking and $0.13$ when sprinting). $a$ is linearly interpolated from 0.02 toward $v_{\text{ground}}$:
 ```math
-   $$a = 0.02 + \left(0.1\times \left. \begin{cases} 1 & \text{Walking}\\ 1.3 & \text{Sprinting} \end{cases} \right\} - 0.02\right) \cdot h$$
+   $$a = 0.02 + (v_{\text{ground}} - 0.02) \cdot h$$
 ```
 The horizontal velocity formula can then be rewritten as:
 
@@ -161,9 +161,9 @@ When a player touches multiple fluid blocks simultaneously, the game sums the un
 $$\vec{V} \mathrel{+}= k_f \cdot \hat{u}, \qquad k_f = \begin{cases} 0.014 & \text{Water} \\ 0.0035 & \text{Lava} \end{cases}$$
 ```
 
-Note that fluid thrust is applied before fluid drag (the inertia term) is calculated. Formally, letting $d$ denote the drag coefficient and $\vec{a}_t$ denote the player's own acceleration, the complete single-tick velocity update order is:
+Note that fluid thrust is added alongside gravity and player acceleration outside the fluid drag factor $d$. Formally, letting $d$ denote the drag coefficient and $\vec{a}_t$ denote the player's own acceleration (plus gravity / Jump / Sneak terms vertically), the single-tick velocity update is:
 
-$$\vec{V}_t=d\cdot(\vec{V}_{t-1}+\hat{u}_{t-1})+\vec{a}_t$$
+$$\vec{V}_t = d \cdot \vec{V}_{t-1} + k_f \cdot \hat{u}_t + \vec{a}_t$$
 
 ## Fluid Blip<sup>[Todo]</sup>
 
