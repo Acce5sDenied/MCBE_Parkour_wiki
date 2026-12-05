@@ -18,6 +18,6 @@ Here are the constant distance given for each. Not tested in game.<sup>[Needs ve
 |A7 shifted + blocking     |0.00353318            |
 |A7 sprint + blocking      |0.01531045            |
 
-+ **Note**: blocking is NOT blocking with shield. See [Blocking](#blocking) section.
++ **Note**: blocking is a slowdown effect from using spyglass, eating, etc...
 
-Air taps aren't included because of no inertia, giving different result some of the times. So resort to using A7 taps instead.
+**Important:** Air taps aren't included because of no [Inertia](/Pages/general_movement.md), giving inconsistent results. So resort to using A7 taps instead.
